@@ -1,0 +1,35 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://daksh:daksh123@cluster0.1ccl5sv.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      database: Cluster0
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: activity-processor-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.fitness.aiservice.model.Activity
+        spring.json.trusted.packages: "*"
+
+    admin:
+      properties:
+        default.replication.factor: 1  # This is the correct property name and location
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+gemini:
+  api:
+    url: ${GEMINI_URL}
+    key: ${GEMINI_KEY}
+
+server:
+  port: 8083
+
+
